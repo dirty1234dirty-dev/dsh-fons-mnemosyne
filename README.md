@@ -16,21 +16,21 @@ This repository is the bundle, so the repository root declares `dsh.bundle` and 
 |---|---|
 | DeepSeek Harness (`dsh`) | `>=0.2.0 <0.4.0` (developer preview) |
 | Node.js | `>=22` (provides `npx`) |
-| `fons-mnemosyne` | optional; the bundle starts `0.6.3` through `npx` from its GitHub Release tarball |
+| `fons-mnemosyne` | optional; the bundle starts `0.6.3` through `npx` |
 
 ## Install
 
 ```bash
 # 1. The bundle, into a dsh profile. Pick one source:
 dsh plugin --profile default add github:dirty1234dirty-dev/dsh-fons-mnemosyne
-#   or the currently published 0.1.x bundle from npm:
+#   or the same bundle from npm:
 dsh plugin --profile default add dsh-fons-mnemosyne
 
 # 2. Session guidance in the project's AGENTS.md
 npx dsh-fons-mnemosyne /path/to/your/project
 ```
 
-pnpm resolves the `github:` spec to this repository's root package, which declares `dsh.bundle`. There is no build step. The first MCP start runs `npx -y --package https://github.com/dirty1234dirty-dev/fons-mnemosyne/releases/download/v0.6.3/fons-mnemosyne-0.6.3.tgz fons-mnemosyne-mcp`, so no global install is required; later starts use the npm cache. If the first start must work offline, install the executable globally from the same tarball (`npm install --global https://github.com/dirty1234dirty-dev/fons-mnemosyne/releases/download/v0.6.3/fons-mnemosyne-0.6.3.tgz`) and use the fallback row below.
+pnpm resolves the `github:` spec to this repository's root package, which declares `dsh.bundle`. There is no build step. The first MCP start runs `npx -y --package fons-mnemosyne@0.6.3 fons-mnemosyne-mcp`, so no global install is required; later starts use the npm cache. If the first start must work offline, install the executable globally (`npm install --global fons-mnemosyne@0.6.3`) and use the fallback row below.
 
 Do not point dsh at the core repository `github.com/dirty1234dirty-dev/fons-mnemosyne`: its root is the `fons-mnemosyne` core package, which deliberately has no `dsh.bundle` declaration, and dsh rejects it with "this package does not declare a bundle".
 
@@ -50,7 +50,7 @@ One `@deepseek-ai/dsh-mcp-client` row (`id: memory-fons-mnemosyne`) that starts 
         serverName: fons_mnemosyne
         transport: stdio
         command: npx
-        args: ['-y', '--package', 'https://github.com/dirty1234dirty-dev/fons-mnemosyne/releases/download/v0.6.3/fons-mnemosyne-0.6.3.tgz', 'fons-mnemosyne-mcp']
+        args: ['-y', '--package', 'fons-mnemosyne@0.6.3', 'fons-mnemosyne-mcp']
         cwd: !!js process.env.USERPROFILE || process.env.HOME || process.cwd()
         env:
           FONS_MNEMOSYNE_WORKSPACE: !!js process.cwd()
@@ -74,7 +74,7 @@ Merge the printed `insert` row into `$DSH_HOME/profiles/<profile>/cordis.patch.y
 Install the executable globally and replace the `command`/`args` lines:
 
 ```bash
-npm install --global https://github.com/dirty1234dirty-dev/fons-mnemosyne/releases/download/v0.6.3/fons-mnemosyne-0.6.3.tgz
+npm install --global fons-mnemosyne@0.6.3
 ```
 
 ```yaml

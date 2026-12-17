@@ -2,6 +2,13 @@
 
 All notable changes to `dsh-fons-mnemosyne` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-17
+
+### Changed
+
+- Core is pinned to the npm registry package `fons-mnemosyne@0.6.3` again (`npx --package fons-mnemosyne@0.6.3 fons-mnemosyne-mcp`) after 0.6.3 was published to npm. The 0.2.0 GitHub Release tarball pin remains valid for existing installs.
+- README and `bin/init.js` restored the standard npm package install path.
+
 ## [0.2.0] - 2026-12-17
 
 ### Changed
@@ -38,6 +45,7 @@ All notable changes to `dsh-fons-mnemosyne` are documented here. The format foll
 - Initial dsh bundle: a `@deepseek-ai/dsh-mcp-client` patch row that mounts the Fons-Mnemosyne memory MCP server as `serverName: fons_mnemosyne`, plus `bin/init.js` (`dsh-fons-mnemosyne [workspace]`, `--print-patch`) that writes the marked AGENTS.md guidance block idempotently.
 - Bundle guidance for the MCP-only recording model: no automatic capture of turns, reasoning, tool calls, or diffs; the model must use `checkpoint`/`record`.
 
+[0.2.1]: https://github.com/dirty1234dirty-dev/dsh-fons-mnemosyne/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/dirty1234dirty-dev/dsh-fons-mnemosyne/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/dirty1234dirty-dev/dsh-fons-mnemosyne/releases/tag/v0.1.2
 [0.1.1]: https://github.com/dirty1234dirty-dev/dsh-fons-mnemosyne/compare/v0.1.0...v0.1.1
