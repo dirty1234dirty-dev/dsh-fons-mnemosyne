@@ -16,21 +16,21 @@
 |---|---|
 | DeepSeek Harness（`dsh`） | `>=0.2.0 <0.4.0`（開發者預覽） |
 | Node.js | `>=22`（提供 `npx`） |
-| `fons-mnemosyne` | 選用；bundle 會經 `npx` 啟動 `0.6.0` |
+| `fons-mnemosyne` | 選用；bundle 會經 `npx` 從 GitHub Release tarball 啟動 `0.6.3` |
 
 ## 安裝
 
 ```bash
 # 1. 將 bundle 加入 dsh profile，二選一：
 dsh plugin --profile default add github:dirty1234dirty-dev/dsh-fons-mnemosyne
-#   或從 npm 安裝同一個 bundle：
+#   或從 npm 安裝目前已發佈的 0.1.x bundle：
 dsh plugin --profile default add dsh-fons-mnemosyne
 
 # 2. 在專案的 AGENTS.md 寫入工作階段指引
 npx dsh-fons-mnemosyne /path/to/your/project
 ```
 
-pnpm 會把 `github:` 規格解析到本儲存庫根目錄的套件，其中已宣告 `dsh.bundle`，不需要建置步驟。MCP 首次啟動會執行 `npx --package fons-mnemosyne@0.6.0 fons-mnemosyne-mcp`，因此不需要全域安裝；之後的啟動會使用 npm 快取。若首次啟動必須離線，請全域安裝執行檔（`npm install --global fons-mnemosyne@0.6.0`）並改用下方的備援列。
+pnpm 會把 `github:` 規格解析到本儲存庫根目錄的套件，其中已宣告 `dsh.bundle`，不需要建置步驟。MCP 首次啟動會執行 `npx -y --package https://github.com/dirty1234dirty-dev/fons-mnemosyne/releases/download/v0.6.3/fons-mnemosyne-0.6.3.tgz fons-mnemosyne-mcp`，因此不需要全域安裝；之後的啟動會使用 npm 快取。若首次啟動必須離線，請從同一個 tarball 全域安裝執行檔（`npm install --global https://github.com/dirty1234dirty-dev/fons-mnemosyne/releases/download/v0.6.3/fons-mnemosyne-0.6.3.tgz`）並改用下方的備援列。
 
 請不要指向核心儲存庫 `github.com/dirty1234dirty-dev/fons-mnemosyne`：它的根目錄是 `fons-mnemosyne` 核心套件，刻意沒有 `dsh.bundle` 宣告，dsh 會以「這個套件沒有宣告組合包」拒絕。
 
@@ -50,7 +50,7 @@ pnpm 會把 `github:` 規格解析到本儲存庫根目錄的套件，其中已�
         serverName: fons_mnemosyne
         transport: stdio
         command: npx
-        args: ['-y', '--package', 'fons-mnemosyne@0.6.0', 'fons-mnemosyne-mcp']
+        args: ['-y', '--package', 'https://github.com/dirty1234dirty-dev/fons-mnemosyne/releases/download/v0.6.3/fons-mnemosyne-0.6.3.tgz', 'fons-mnemosyne-mcp']
         cwd: !!js process.env.USERPROFILE || process.env.HOME || process.cwd()
         env:
           FONS_MNEMOSYNE_WORKSPACE: !!js process.cwd()
@@ -59,7 +59,7 @@ pnpm 會把 `github:` 規格解析到本儲存庫根目錄的套件，其中已�
 
 伺服器程序從家目錄執行，避免工作區中名為 `fons-mnemosyne` 的套件遮蔽 `npx` 解析出的伺服器；工作區由 `FONS_MNEMOSYNE_WORKSPACE` 傳入。
 
-主要工具：`status`、`recover`、`context`、`search`、`checkpoint`、`record`、`memory`、`memories`、`catalog`、`forget`、`restore`、`code_history`、`code_restore`、`session_close`、`session_markdown`，以及文件與產品記憶工具。全部 50 多個工具都帶 MCP 註解，核准提示與唯讀提示可正常運作。
+主要工具：`status`、`recover`、`context`、`search`、`checkpoint`、`record`、`memory`、`memories`、`catalog`、`forget`、`restore`、`code_history`、`code_restore`、`session_close`、`session_markdown`，以及文件與產品記憶工具。全部 50 個工具都帶 MCP 註解，核准提示與唯讀提示可正常運作。
 
 ## 手動安裝（不使用 bundle）
 
@@ -74,7 +74,7 @@ npx dsh-fons-mnemosyne --print-patch
 全域安裝執行檔，並將 `command`/`args` 改成：
 
 ```bash
-npm install --global fons-mnemosyne@0.6.0
+npm install --global https://github.com/dirty1234dirty-dev/fons-mnemosyne/releases/download/v0.6.3/fons-mnemosyne-0.6.3.tgz
 ```
 
 ```yaml
@@ -96,7 +96,9 @@ npm install --global fons-mnemosyne@0.6.0
 | OpenCode | 由外掛自動錄製 |
 | dsh（本 bundle） | **不會**自動錄製；使用 `checkpoint` / `record` |
 
-建議節奏：開始時 `status` → `recover { latest: true }`（若續接舊工作）→ `context`；在決策與編輯集後 `checkpoint`；使用者結束工作階段時 `session_close`。時間戳與事件 ID 由帳本寫入，模型不得自行編造。
+記憶採用拉取式且依相關性閘控：模型在續接工作、編輯既有工作、詢問先前決策，或讀取已儲存的偏好／規則／事實時，只做一次小型精準查詢（600–1200 tokens）；全新且自足的任務則跳過記憶。切勿傾倒全部記憶或完整逐字稿。若出現 `work_type_switch` 或 `proactive_size` 分段壓縮摘要（例如與 OpenCode 轉接器或 CLI 共用的工作區），將其視為指向來源事件 ID 的指標，依賴前先核對細節。
+
+建議節奏：`status`；符合召回觸發條件時，僅在續接中斷的工作階段使用 `recover { latest: true }`，並做一次聚焦的 `search`／`context`；在決策、計畫變更、編輯集、大型工具輸出，以及切換主題／工作類型或宿主壓縮前呼叫 `checkpoint`；使用者結束工作階段時呼叫 `session_close`。時間戳與事件 ID 由帳本寫入，模型不得自行編造。
 
 ## 資料與隱私
 

@@ -2,8 +2,9 @@
 #
 # Installed as a bundle:  dsh plugin --profile <profile> add dsh-fons-mnemosyne
 #              from GitHub:  dsh plugin --profile <profile> add github:dirty1234dirty-dev/dsh-fons-mnemosyne
-# The MCP server starts through npx, so a global install is optional:
-#   npm install --global fons-mnemosyne   # alternatives: skip entirely, or use this
+# The MCP server starts through npx from the pinned 0.6.3 GitHub Release tarball,
+# so a global install is optional:
+#   npm install --global https://github.com/dirty1234dirty-dev/fons-mnemosyne/releases/download/v0.6.3/fons-mnemosyne-0.6.3.tgz
 #
 # The stdio bridge merges this env over a scrubbed ambient environment
 # (all DSH_* and credential-like variables are stripped), so the workspace
@@ -17,7 +18,7 @@
         serverName: fons_mnemosyne
         transport: stdio
         command: npx
-        args: ['-y', '--package', 'fons-mnemosyne@0.6.0', 'fons-mnemosyne-mcp']
+        args: ['-y', '--package', 'https://github.com/dirty1234dirty-dev/fons-mnemosyne/releases/download/v0.6.3/fons-mnemosyne-0.6.3.tgz', 'fons-mnemosyne-mcp']
         cwd: !!js process.env.USERPROFILE || process.env.HOME || process.cwd()
         env:
           FONS_MNEMOSYNE_WORKSPACE: !!js process.cwd()

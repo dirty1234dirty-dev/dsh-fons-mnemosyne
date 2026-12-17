@@ -1,6 +1,6 @@
 {
   "name": "dsh-fons-mnemosyne",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Fons-Mnemosyne's event-sourced project memory for DeepSeek Harness: a dsh bundle with an MCP server and session guidance.",
   "type": "module",
   "license": "AGPL-3.0-only",

@@ -7,6 +7,8 @@ const BEGIN = "<!-- fons-mnemosyne:begin -->";
 const END = "<!-- fons-mnemosyne:end -->";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PKG_ROOT = path.resolve(HERE, "..");
+const CORE_TARBALL =
+  "https://github.com/dirty1234dirty-dev/fons-mnemosyne/releases/download/v0.6.3/fons-mnemosyne-0.6.3.tgz";
 
 const args = process.argv.slice(2);
 if (args.includes("--help") || args.includes("-h")) {
@@ -18,8 +20,9 @@ Usage:
 
 The workspace defaults to the current directory. The bundle's cordis.patch.yml
 mounts the fons-mnemosyne-mcp stdio server and starts it through npx, which
-downloads fons-mnemosyne@0.6.0 on first use. A global install is optional:
-  npm install --global fons-mnemosyne`);
+downloads the pinned fons-mnemosyne 0.6.3 GitHub Release tarball on first use.
+A global install is optional:
+  npm install --global ${CORE_TARBALL}`);
   process.exit(0);
 }
 
@@ -58,10 +61,13 @@ const npxBin = findOnPath("npx");
 console.log(`Updated ${agentsFile}`);
 if (npxBin) {
   console.log(`The MCP server starts through npx (${npxBin}).`);
-  console.log("First start downloads fons-mnemosyne@0.6.0; later starts use the npm cache.");
+  console.log(
+    "First start downloads fons-mnemosyne 0.6.3 from its GitHub Release tarball; later starts use the npm cache.",
+  );
 } else {
   console.log("Warning: npx is not on PATH.");
-  console.log("  Install Node.js with npm, or run: npm install --global fons-mnemosyne");
+  console.log("  Install Node.js with npm, or run:");
+  console.log(`  npm install --global ${CORE_TARBALL}`);
   console.log("  Global installs still work with the fons-mnemosyne-mcp fallback in README.md.");
 }
 console.log("Next: dsh plugin --profile <profile> add dsh-fons-mnemosyne, then restart dsh.");
